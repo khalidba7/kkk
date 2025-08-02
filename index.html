@@ -1,0 +1,133 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>القادحات لمزاد الخيل</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    background-color: black;
+    color: white;
+    margin: 0;
+    padding: 0;
+    text-align: center;
+  }
+  h1, h2, h3 {
+    color: gold;
+  }
+  .button {
+    background-color: gold;
+    border: none;
+    color: black;
+    padding: 12px 20px;
+    margin-top: 20px;
+    font-size: 18px;
+    border-radius: 8px;
+    cursor: pointer;
+    width: 80%;
+    max-width: 300px;
+  }
+  .button:hover {
+    background-color: #d4af37;
+  }
+  .section {
+    display: none;
+    padding: 20px;
+  }
+  input, select, textarea {
+    width: 80%;
+    padding: 10px;
+    margin: 8px 0;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+    font-size: 16px;
+  }
+</style>
+</head>
+<body>
+
+<!-- Splash Screen -->
+<div id="splash" class="section" style="display:block;">
+  <h1>القادحات لمزاد الخيل</h1>
+  <p>مرحباً بك في القادحات لمزاد الخيل</p>
+  <button class="button" onclick="showSection('register')">ابدأ</button>
+</div>
+
+<!-- Registration Page -->
+<div id="register" class="section">
+  <h2>تسجيل الدخول</h2>
+  <input type="text" placeholder="الاسم"><br>
+  <input type="email" placeholder="البريد الإلكتروني"><br>
+  <input type="tel" placeholder="رقم الجوال"><br>
+  <select>
+    <option>بائع</option>
+    <option>مزايد</option>
+  </select><br>
+  <label><input type="checkbox"> أوافق على <a href="#" onclick="showSection('terms')">الشروط والأحكام</a></label><br>
+  <button class="button" onclick="showSection('auction')">دخول</button>
+</div>
+
+<!-- Terms Page -->
+<div id="terms" class="section">
+  <h2>الشروط والأحكام</h2>
+  <p>يجب الالتزام بالمصداقية في عرض الخيول ومعلوماتها.<br>
+  الصور والفيديو يجب أن تعكس الواقع بدون تعديل مضلل.<br>
+  المزايدات ملزمة بمجرد تأكيدها.<br>
+  يحق للإدارة إلغاء أي عرض أو مزايدة مخالفة.<br>
+  استخدام المنصة يعني موافقتك على هذه الشروط.</p>
+  <button class="button" onclick="showSection('register')">رجوع</button>
+</div>
+
+<!-- Add Horse Page -->
+<div id="addhorse" class="section">
+  <h2>إضافة حصان</h2>
+  <input type="text" placeholder="اسم الحصان"><br>
+  <input type="text" placeholder="العمر"><br>
+  <textarea placeholder="الحالة الصحية"></textarea><br>
+  <label>صورة جواز الحصان:</label><br>
+  <input type="file" accept="image/*"><br>
+  <label>صور الحصان (حتى 6):</label><br>
+  <input type="file" accept="image/*" multiple><br>
+  <label>فيديو الحصان (اختياري):</label><br>
+  <input type="file" accept="video/*"><br>
+  <button class="button" onclick="showSection('auction')">حفظ</button>
+</div>
+
+<!-- Auction Page -->
+<div id="auction" class="section">
+  <h2>المزاد</h2>
+  <p>السعر الحالي: <span id="currentPrice">25</span> ريال</p>
+  <button class="button" onclick="increaseBid(25)">مزايدة تلقائية (+25)</button><br>
+  <input type="number" id="manualBid" placeholder="أدخل مبلغ المزايدة"><br>
+  <button class="button" onclick="manualBid()">مزايدة يدوية</button><br>
+  <button class="button" onclick="showSection('addhorse')">إضافة حصان</button>
+</div>
+
+<script>
+  let currentPrice = 25;
+
+  function showSection(id) {
+    document.querySelectorAll('.section').forEach(sec => sec.style.display = 'none');
+    document.getElementById(id).style.display = 'block';
+  }
+
+  function increaseBid(amount) {
+    currentPrice += amount;
+    document.getElementById('currentPrice').innerText = currentPrice;
+  }
+
+  function manualBid() {
+    let bidValue = parseInt(document.getElementById('manualBid').value);
+    if (bidValue > currentPrice) {
+      currentPrice = bidValue;
+      document.getElementById('currentPrice').innerText = currentPrice;
+    } else {
+      alert('يجب أن يكون المبلغ أكبر من السعر الحالي');
+    }
+  }
+</script>
+
+</body>
+</html>
